@@ -151,3 +151,35 @@ public static class PagedEvents
 As you can see, our message have earlier prepared functions for "NextPage", "PreviosPage", "FirstPage" and "LastPage". It is so basic we just need it everywhere.
 
 With all this code we have a method, that can switch it's content via clicking in emotes. You don't have to worry about optimizing ratelimit, because our library has 'Pending Changes System', and it will change message after a while with last operation done. Just try to spam emote in message and watch.
+
+# Sending PagedMessage
+
+Last step in our tutorial. We use custom asynchronous method to send message to current channel, called `SendPagedMessage(pagedMessage)`. As argument of course it accept `PagedMessage` object. In fact, everytime we use `PagedMessageCreator`, and it's a little difference.
+
+```cs
+using Discord;
+using Discord.Commands;
+using Discord.Extended;
+using System.Threading.Tasks;
+
+public class Commands : Extended<SocketCommandContext>
+{
+    [Command("Test")]
+    public async Task Test()
+    {
+        var pagedMessage = new PagedMessageCreator()
+           .AddPage("1/3", "I am first page.")
+           .AddPage("2/3", "I am second page.")
+           .AddPage("3/3", "I am third page.")
+           .AddInteractiveIEmote(new Emoji("◀️"), PagedEvents.PreviousPage)
+           .AddInteractiveIEmote(new Emoji("▶️"), PagedEvents.NextPage);
+
+        await SendPagedMessage(pagedMessage.Build()); // so just use method 'pagedMessage.Build()`.
+    }
+}
+```
+
+In fact that's all you need to know to create the most basic `PagedMessage`. It may be confusing, because im tried to explain every detail how it works and why it works, so word count in article compared to code lines is very inadequate.
+
+If you want to learn more about it, just check another articles in our wiki, our just ask us on [Discord.](https://discord.gg/m6dyqugthp)
+We hope you will stay with our library for longer.

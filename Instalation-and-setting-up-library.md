@@ -41,7 +41,7 @@ using Microsoft.Extensions.DependencyInjection;
 ```
 That's all, now Discord.Extended is configured to work with your bot.
 
-Then, in command module where you will use this library you need inherit from Extended class. Of course, at the start of file you need to add `using Discord.Extended`.
+Now in command module, where you will use this library, you need to inherit from Extended class. Of course, at the start of the file you need to add `using Discord.Extended;`.
 
 Example:
 ```cs

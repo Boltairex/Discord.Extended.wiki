@@ -136,7 +136,7 @@ public class Commands : Extended<SocketCommandContext>
 
 Woah, so much new code appeared. Don't worry, it's a little tricky way to write it all. Every method in `PagedMessageCreator` it returns itself, so you can use it in the same way as EmbedBuilder.
 
-`AddIntereactiveIEmote(emote/emoji, action)` method accepts as first argument interface, called `IEmote`. Second argument it's a delegate i mentioned a little before. Passed actions in code are built-in prefabs, and they look like this:
+`AddIntereactiveIEmote(emote/emoji, action)` method accepts as first argument interface, called `IEmote`. Second argument it's a delegate i mentioned a little before (Discord.Extended.OnAddUp). Passed actions in code are built-in prefabs, and they look like this:
 
 ```cs
 public static class PagedEvents

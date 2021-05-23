@@ -44,6 +44,7 @@ using Discord.Extended;
 
 public class Commands : Extended<SocketCommandContext>
 {
+    // Your functions goes here ofc.
 }
 ```
 

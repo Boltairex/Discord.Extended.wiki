@@ -1,5 +1,5 @@
 
-First you need to work is to install Discord.Extended from NuGet.
+First you need to do is install Discord.Extended from NuGet.
 
 After instalation you need to add new singleton to your ServiceCollection, called ExtendedService. It provides for library a connection between your bot and prepared by us functions and tools.
 

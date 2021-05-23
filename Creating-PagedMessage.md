@@ -81,7 +81,7 @@ public class Commands : Extended<SocketCommandContext>
 }
 ```
 
-# String array to EmbedBuilder array
+# String array to PagedMessageCreator
 For 'string' fans, we don't allow to use string array to pass it into method, because it's can be replaced via multiple EmbedBuilders. For a bit lazy programmers, we have simple code that can do it for you.
 
 ```cs

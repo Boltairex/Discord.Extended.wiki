@@ -16,8 +16,9 @@ Here is an example:
         {
             CommandServiceConfig conf = new CommandServiceConfig()
             {
-                //it's recommended to use Asynchronous RunMode for multi-tasking, eventually use RunMode.Async on specified methods as Header.
-                //[RunMode = RunMode.Async]
+                // it's recommended to use Asynchronous RunMode for multi-tasking, eventually use RunMode.Async 
+                // on specified methods as Header.
+                // [RunMode = RunMode.Async]
                 DefaultRunMode = RunMode.Async, 
             };
 

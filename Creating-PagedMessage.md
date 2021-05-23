@@ -106,3 +106,48 @@ public class Commands : Extended<SocketCommandContext>
 }
 ```
 That was simple, right?
+
+# Adding interactivity
+In fact the most important thing we have to do.
+
+For interactivity we using a delegate, called `Discord.Extended.OnAddUp`. It uses as argument `Discord.Extended.PagedMessage` reference, so basically it have all informations about your message. You can use it for your own Callbacks, but it's a little more complicated. Let's back to adding basic interactivity.
+
+```cs
+using Discord;
+using Discord.Commands;
+using Discord.Extended;
+using System.Threading.Tasks;
+
+public class Commands : Extended<SocketCommandContext>
+{
+    [Command("Test")]
+    public async Task Test()
+    {
+        var pagedMessage = new PagedMessageCreator()
+           .AddPage("1/3", "I am first page.")
+           .AddPage("2/3", "I am second page.")
+           .AddPage("3/3", "I am third page.")
+           // Implementation of emoji reaction system
+           .AddInteractiveIEmote(new Emoji("◀️"), PagedEvents.PreviousPage)
+           .AddInteractiveIEmote(new Emoji("▶️"), PagedEvents.NextPage);
+    }
+}
+```
+
+Woah, so much new code appeared. Don't worry, it's a little tricky way to write it all. Every method in `PagedMessageCreator` it returns itself, so you can use it in the same way as EmbedBuilder.
+
+`AddIntereactiveIEmote(emote/emoji, action)` method accepts as first argument interface, called `IEmote`. Second argument it's a delegate i mentioned a little before. Passed actions in code are built-in prefabs, and they look like this:
+
+```cs
+public static class PagedEvents
+{
+    public static void PreviousPage(ref PagedMessage message) => message.PreviousPage();
+    public static void NextPage(ref PagedMessage message) => message.NextPage();
+    public static void FirstPage(ref PagedMessage message) => message.SetPage(0);
+    public static void LastPage(ref PagedMessage message) => message.SetPage(message.Pages.Length - 1);
+}
+```
+
+As you can see, our message have earlier prepared functions for "NextPage", "PreviosPage", "FirstPage" and "LastPage". It is so basic we just need it everywhere.
+
+With all this code we have a method, that can switch it's content via clicking in emotes. You don't have to worry about optimizing ratelimit, because our library has 'Pending Changes System', and it will change message after a while with last operation done. Just try to spam emote in message and watch.

@@ -3,13 +3,33 @@ First you need to work is to install Discord.Extended from NuGet.
 
 After instalation you need add new singleton to your ServiceCollection called ExtendedService, It provides for library a connection between your bot and prepared functions..
 
-Here is example:
+Here is an example:
 
 ```cs
-provider = new ServiceCollection()
-                     .AddSingleton(Client)
-                     .AddSingleton<ExtendedService>()
-                     .BuildServiceProvider();
+    public class CommandHandler
+    {
+        public CommandHandler()
+        {
+            CommandServiceConfig Conf = new CommandServiceConfig()
+            {
+                DefaultRunMode = RunMode.Async, 
+                CaseSensitiveCommands = false
+            };
+
+            provider = new ServiceCollection()
+                .AddSingleton(Program.Client)
+                .AddSingleton<ExtendedService>()
+                .BuildServiceProvider();
+
+            service = new CommandService(Conf);
+            var x = service.AddModulesAsync(Assembly.GetEntryAssembly(), provider).GetAwaiter();
+
+            Program.Client.MessageReceived += HandleCommandAsync;
+        }
+
+        public CommandService service { get; private set; }
+        public DiscordSocketClient client { get; private set; }
+        public IServiceProvider provider { get; private set; }
 ```
 
 Then, in command module where you will use this library you need inherit from Extended class. Of course, at the start of file you need to add `using Discord.Extended;`.

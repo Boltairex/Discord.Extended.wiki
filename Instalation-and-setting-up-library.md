@@ -31,6 +31,7 @@ Here is an example:
             service.AddModulesAsync(Assembly.GetEntryAssembly(), provider).GetAwaiter();
             //...
         }
+    }
 ```
 
 Then, in command module where you will use this library you need inherit from Extended class. Of course, at the start of file you need to add `using Discord.Extended;`.

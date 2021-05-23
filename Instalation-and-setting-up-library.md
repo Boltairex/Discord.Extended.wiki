@@ -8,12 +8,17 @@ Here is an example:
 ```cs
     public class CommandHandler
     {
+        public CommandService service { get; private set; }
+        public DiscordSocketClient client { get; private set; }
+        public IServiceProvider provider { get; private set; }
+
         public CommandHandler()
         {
-            CommandServiceConfig Conf = new CommandServiceConfig()
+            CommandServiceConfig conf = new CommandServiceConfig()
             {
+                //it's recommended to use Asynchronous RunMode for multi-tasking, eventually use RunMode.Async on specified methods as Header.
+                //[RunMode = RunMode.Async]
                 DefaultRunMode = RunMode.Async, 
-                CaseSensitiveCommands = false
             };
 
             provider = new ServiceCollection()
@@ -22,14 +27,9 @@ Here is an example:
                 .BuildServiceProvider();
 
             service = new CommandService(Conf);
-            var x = service.AddModulesAsync(Assembly.GetEntryAssembly(), provider).GetAwaiter();
-
-            Program.Client.MessageReceived += HandleCommandAsync;
+            service.AddModulesAsync(Assembly.GetEntryAssembly(), provider).GetAwaiter();
+            //...
         }
-
-        public CommandService service { get; private set; }
-        public DiscordSocketClient client { get; private set; }
-        public IServiceProvider provider { get; private set; }
 ```
 
 Then, in command module where you will use this library you need inherit from Extended class. Of course, at the start of file you need to add `using Discord.Extended;`.

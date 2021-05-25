@@ -1,0 +1,1 @@
+If you are new with library or Discord.Net, just check 'Installation and setting up library' for tutorial how to use it. 

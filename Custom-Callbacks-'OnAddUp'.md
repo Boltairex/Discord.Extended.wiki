@@ -34,6 +34,12 @@ public class Commands : Extended<SocketCommandContext>
     }
 }
 ```
+Result:
+
+![Result](https://cdn.discordapp.com/attachments/826176993551974401/846773426106531930/unknown.png)
+
+![Result](https://cdn.discordapp.com/attachments/846772310497034300/846772436606910524/unknown.png)
+
 By the way, if you need ASCII codes of emojis, we prefer to use [EmojiPedia.](https://emojipedia.org/)
 
 # Difference between Emoji and Emote

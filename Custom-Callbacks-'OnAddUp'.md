@@ -14,15 +14,15 @@ public class Commands : Extended<SocketCommandContext>
     [Command("test")]
     public async Task Test()
     {
-        var pagedMessage = new PagedMessageCreator(Context.User) // For now it's important to add us as owners 
-                                                                 // (only author can respond on it in that case).
+        var pagedMessage = new PagedMessageCreator(Context.User)  // For now it's important to add us as owners 
+                                                                  // (only author can respond on it in that case).
            .AddPage("1/3", "First page.")
            .AddPage("2/3", "Second page.")
            .AddPage("3/3", "Third page.")
-           .AddInteractiveIEmote(new Emoji("🆗"), PingMeOnClick) // You don't even have to add brackets, cause it
-                                                                 // conveys reference of PagedMessage.
+           .AddInteractiveIEmote(new Emoji("🆗"), PingMeOnClick); // You don't even have to add brackets, cause it
+                                                                  // conveys reference of PagedMessage.
 
-        await SendPagedMessage(pagedMessage);
+        await SendPagedMessage(pagedMessage.Build());
     }
 
     public void PingMeOnClick(ref PagedMessage message)

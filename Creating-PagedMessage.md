@@ -3,7 +3,7 @@ I guess, you already setup your bot to work with our library.
 
 Now we will look at how to create your own messages.
 
-PagedMessage inherits from 'Discord.Extended.InteractiveMessage', to allow everyone to create your own classes, that are still compatible with `Discord.Extended.ExtendedService`, but now we will check out how to make simple PagedMessage.
+PagedMessage inherits from `Discord.Extended.InteractiveMessage`, to allow everyone to create your own classes, that are still compatible with `Discord.Extended.ExtendedService`, but now we will check out how to make simple PagedMessage.
 
 ```cs
 using Discord;

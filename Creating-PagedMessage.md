@@ -148,7 +148,7 @@ public static class PagedEvents
 }
 ```
 
-As you can see, our message have earlier prepared functions for "NextPage", "PreviosPage", "FirstPage" and "LastPage". It is so basic we just need it everywhere.
+As you can see, our message have earlier prepared functions for "NextPage", "PreviousPage", "FirstPage" and "LastPage". It is so basic that we just need it everywhere.
 
 With all this code we have a method, that can switch it's content via clicking in emotes. You don't have to worry about optimizing ratelimit, because our library has 'Pending Changes System', and it will change message after a while with last operation done. Just try to spam emote in message and watch.
 

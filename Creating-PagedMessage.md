@@ -34,9 +34,9 @@ public class Commands : Extended<SocketCommandContext>
     public async Task Test()
     {
         var pagedMessage = new PagedMessageCreator(); 
-        pagedMessage.AddPage("title","content"); // Method 1 of adding switchable content to message.
-        pagedMessage.AddPage("content");         // Method 2 --=--
-        pagedMessage.AddPage(new EmbedBuilder()) // Method 3 --=--
+        pagedMessage.AddPage("title","content");  // Method 1 of adding switchable content to message.
+        pagedMessage.AddPage("content");          // Method 2 --=--
+        pagedMessage.AddPage(new EmbedBuilder()); // Method 3 --=--
     }
 }
 ```
@@ -76,7 +76,7 @@ public class Commands : Extended<SocketCommandContext>
         EmbedBuilder[] someEmbeds = new EmbedBuilder[2] { new EmbedBuilder(), new EmbedBuilder() };
 
         var pagedMessage = new PagedMessageCreator(); 
-        pagedMessage.AddPages(someEmbeds) // Method accepts two forms: Array and List.
+        pagedMessage.AddPages(someEmbeds); // Method accepts two forms: Array and List.
     }
 }
 ```

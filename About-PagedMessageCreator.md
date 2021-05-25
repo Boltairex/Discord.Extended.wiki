@@ -38,18 +38,18 @@ So `PagedMessageCreator` have two constructors with 4 possibilities of filling i
 
 **Add page**
 
-* public PagedMessageCreator AddPage(string pageName, string pageContent),
-* public PagedMessageCreator AddPage(string pageContent),
+* public PagedMessageCreator AddPage(string pageName, string pageContent)
+* public PagedMessageCreator AddPage(string pageContent)
 * public PagedMessageCreator AddPage(EmbedBuilder page)
 
 **Add multiple pages**
 
-* public PagedMessageCreator AddPages(EmbedBuilder[] pages),
+* public PagedMessageCreator AddPages(EmbedBuilder[] pages)
 * public PagedMessageCreator AddPages(List\<EmbedBuilder> pages)
 
 **Add interactive emote**
 
-* public PagedMessageCreator AddInteractiveIEmote(Emoji emoji, OnAddUp onaddup),
+* public PagedMessageCreator AddInteractiveIEmote(Emoji emoji, OnAddUp onaddup)
 * public PagedMessageCreator AddInteractiveIEmote(Emote emote, OnAddUp onaddup)
 
 **Build message**
@@ -58,10 +58,10 @@ So `PagedMessageCreator` have two constructors with 4 possibilities of filling i
 
 # Properties and Fields
 
-* public IUser GetUser,
-* public IReadOnlyList\<EmbedBuilder> GetPages,
-* public IReadOnlyList\<InteractiveIEmote> GetEmoijs,
-* public bool OnlyAuthorCanRespond,
+* public IUser GetUser
+* public IReadOnlyList\<EmbedBuilder> GetPages
+* public IReadOnlyList\<InteractiveIEmote> GetEmoijs
+* public bool OnlyAuthorCanRespond
 * public int Lifetime { get; private set; }
 
 It will be extended later.

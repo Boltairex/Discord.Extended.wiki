@@ -1,1 +1,0 @@
-It contains all the necessary information ant tutorials about PagedMessages
